@@ -1,0 +1,54 @@
+{
+    "name": "the tower",
+    "description": "",
+    "dependencies": {
+        "device": "*",
+        "animation": "*",
+        "controller": "*",
+        "pxt-status-bar": "github:jwunderl/pxt-status-bar#v0.4.2",
+        "arcade-minimap": "github:microsoft/arcade-minimap#v0.6.1",
+        "Color Fading": "github:jwunderl/pxt-color#v0.2.3",
+        "Timers": "github:microsoft/arcade-timers#v1.1.0",
+        "arcade-text": "github:microsoft/arcade-text#v1.3.0",
+        "darts": "*",
+        "pxt-circuit-playground-character-icons": "github:adafruit/circuit-playground-character-icons#v0.0.8",
+        "arcade-character-animations": "github:microsoft/arcade-character-animations#v0.1.0",
+        "pxt-button-combos": "github:jwunderl/pxt-button-combos#v0.0.24",
+        "arcade-tile-util": "github:microsoft/arcade-tile-util#v1.2.0",
+        "sprite-scaling": "*",
+        "multiplayer": "*",
+        "arcade-sprite-util": "github:jwunderl/arcade-sprite-util#v0.5.0",
+        "pxt-scaling": "github:jwunderl/pxt-scaling#v0.1.2",
+        "arcade-story": "github:microsoft/arcade-storytelling#v1.0.3",
+        "arcade-mini-menu": "github:riknoll/arcade-mini-menu#v0.1.0",
+        "browser-events": "*",
+        "storyboard": "*",
+        "corgio": "*"
+    },
+    "files": [
+        "main.blocks",
+        "main.ts",
+        "README.md",
+        "assets.json",
+        "tilemap.g.jres",
+        "tilemap.g.ts",
+        "images.g.jres",
+        "images.g.ts",
+        "main.py"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "branch": "stable4.0",
+        "tag": "v4.0.12",
+        "commits": "https://github.com/microsoft/pxt-arcade/commits/5ea8c06567012ba28f491d0af71ef1ff68380a20",
+        "target": "4.1.34",
+        "pxt": "12.2.32",
+        "targetId": "arcade"
+    },
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "blocksprj"
+}
