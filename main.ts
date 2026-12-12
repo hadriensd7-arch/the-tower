@@ -20,6 +20,8 @@ namespace SpriteKind {
     export const competence_spe = SpriteKind.create()
     export const avertissement = SpriteKind.create()
     export const potion3 = SpriteKind.create()
+    export const coeur = SpriteKind.create()
+    export const coeur2 = SpriteKind.create()
 }
 // Ajouter une map avec des ennemi lent qui te suivent et qui sont immortel
 controller.B.onEvent(ControllerButtonEvent.Released, function () {
@@ -160,6 +162,9 @@ sprites.onOverlap(SpriteKind.sarfg, SpriteKind.sarfg, function (sprite5, otherSp
     pause(200)
     sprite5.follow(mySprite, 80)
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile19`, function (sprite, location) {
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(38, 31))
+})
 sprites.onOverlap(SpriteKind.Enemy, SpriteKind.boss, function (sprite162, otherSprite132) {
     sprite162.follow(mySprite, 0)
     pause(200)
@@ -195,7 +200,6 @@ sprites.onOverlap(SpriteKind.diable, SpriteKind.Player, function (sprite24, othe
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.sarfg, function (sprite62, otherSprite42) {
     sprites.destroy(sprite62)
     sprites.destroy(otherSprite42, effects.fire, 300)
-    info.changeScoreBy(2)
     music.play(music.stringPlayable("C5 - - - - - - - ", 164), music.PlaybackMode.UntilDone)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.Food, function (sprite92, otherSprite72) {
@@ -213,10 +217,15 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.bdfff, function (sprite29, o
     sprites.destroy(sprite29)
     sprites.destroy(otherSprite24)
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile32`, function (sprite, location) {
+    niveau += 1
+    niveau_jeux()
+})
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile6`, function (sprite42, location22) {
     info.changeLifeBy(-0.1)
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.roidemon, function (sprite12, otherSprite9) {
+    let vie_roi_demon2: StatusBarSprite = null
     if (classe == 1) {
         if (fléche_de_glagla == 0) {
             sprites.destroy(sprite12)
@@ -849,6 +858,10 @@ sprites.onOverlap(SpriteKind.esprit_marais, SpriteKind.Player, function (sprite1
     info.changeLifeBy(-1)
     sprites.destroy(sprite19)
 })
+sprites.onOverlap(SpriteKind.Player, SpriteKind.coeur, function (sprite, otherSprite) {
+    info.setLife(4)
+    sprites.destroy(otherSprite, effects.hearts, 400)
+})
 scene.onOverlapTile(SpriteKind.Player, assets.tile`baseTransparency16`, function (sprite3, location2) {
     if (levier == 1) {
         game.showLongText("vous entendez un bruit au loin", DialogLayout.Bottom)
@@ -866,11 +879,6 @@ sprites.onOverlap(SpriteKind.boss, SpriteKind.Player, function (sprite52, otherS
     scene.cameraShake(20, 1000)
     music.play(music.melodyPlayable(music.knock), music.PlaybackMode.UntilDone)
     sprites.destroy(sprite52)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile1`, function (sprite32, location3) {
-    info.changeLifeBy(2)
-    niveau += 1
-    niveau_jeux()
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile0`, function (sprite2, location) {
     niveau += 1
@@ -975,6 +983,7 @@ controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
     }
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.donjonboss, function (sprite17, otherSprite16) {
+    let vie_gros_orc: StatusBarSprite = null
     if (classe == 1) {
         sprites.destroy(sprite17)
         vie_boss_donjon += -1
@@ -996,18 +1005,23 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.donjonboss, function (sprite
     }
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile27`, function (sprite25, location5) {
+    let boss_donjon: Sprite = null
     boss_donjon.follow(mySprite, 90)
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile18`, function (sprite, location) {
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(13, 32))
 })
 info.onCountdownEnd(function () {
     util_invoc = 1
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (niveau == 0) {
+        mana = 0
         util_invoc = 0
         levier = 1
         sprites.destroy(mySprite)
         info.setScore(0)
-        info.setLife(7)
+        info.setLife(3)
         story.showPlayerChoices("être guerrier", "être magicien")
         if (story.checkLastAnswer("être guerrier")) {
             classe = 1
@@ -1086,11 +1100,13 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
             . . . . . f f b b . . . . . . . 
             . . . f f . . b b f . . . . . . 
             `, SpriteKind.avertissement)
+        point_bleu.setFlag(SpriteFlag.RelativeToCamera, true)
         point_bleu.left = 142
         point_bleu.bottom = 120
         sprites.destroy(potion2)
         potion_inv_2 += -1
         pause(5000)
+        sprites.destroy(point_bleu)
         mySprite.setFlag(SpriteFlag.GhostThroughWalls, false)
     }
 })
@@ -1209,7 +1225,7 @@ controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite132, otherSprite102) {
     sprites.destroy(sprite132)
-    info.changeScoreBy(1)
+    info.changeScoreBy(0)
     ennemy_kill += 1
     sprites.destroy(otherSprite102, effects.fire, 300)
     music.play(music.stringPlayable("C5 - - - - - - - ", 209), music.PlaybackMode.UntilDone)
@@ -1219,9 +1235,20 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite132, 
 })
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile10`, function (sprite21, location4) {
     niveau += 1
-    info.changeLifeBy(5)
     niveau_jeux()
     tiles.setTileAt(tiles.getTileLocation(15, 15), sprites.dungeon.floorLight0)
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile21`, function (sprite, location) {
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(47, 2))
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile16`, function (sprite, location) {
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(1, 12))
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile20`, function (sprite, location) {
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(30, 38))
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile17`, function (sprite, location) {
+    tiles.placeOnTile(mySprite, tiles.getTileLocation(45, 46))
 })
 sprites.onOverlap(SpriteKind.boss, SpriteKind.garde, function (sprite8, otherSprite6) {
     sprites.destroy(otherSprite6)
@@ -1245,6 +1272,16 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile28`, function (sprite28
     niveau += 1
     info.changeLifeBy(5)
     niveau_jeux()
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile15`, function (sprite32, location3) {
+    niveau += 1
+    niveau_jeux()
+})
+sprites.onOverlap(SpriteKind.sarfg, SpriteKind.Player, function (sprite5, otherSprite3) {
+    sprites.destroy(sprite5)
+    info.changeLifeBy(-1)
+    scene.cameraShake(8, 500)
+    music.play(music.melodyPlayable(music.knock), music.PlaybackMode.UntilDone)
 })
 controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     if (niveau >= 1) {
@@ -1346,34 +1383,35 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
 info.onLifeZero(function () {
     music.play(music.melodyPlayable(music.wawawawaa), music.PlaybackMode.InBackground)
     if (checkpoint == 1) {
-        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 19))
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
         sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
         sprites.destroyAllSpritesOfKind(SpriteKind.semi_boss)
         sprites.destroyAllSpritesOfKind(SpriteKind.boss)
-        info.setLife(7)
+        info.setScore(0)
+        info.setLife(3)
         niveau_jeux()
     } else if (checkpoint == 2) {
         sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
         sprites.destroyAllSpritesOfKind(SpriteKind.diable)
-        info.setLife(7)
+        info.setLife(3)
         niveau_jeux()
     } else if (checkpoint == 3) {
         sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
-        info.setLife(5)
+        info.setLife(3)
         niveau_jeux()
     } else if (checkpoint == 4) {
         sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
         sprites.destroyAllSpritesOfKind(SpriteKind.donjonboss)
-        info.setLife(15)
+        info.setLife(4)
         niveau_jeux()
     } else if (checkpoint == 5) {
         sprites.destroyAllSpritesOfKind(SpriteKind.esprit_marais)
-        info.setLife(10)
+        info.setLife(4)
         niveau_jeux()
     } else if (checkpoint == 6) {
         sprites.destroyAllSpritesOfKind(SpriteKind.bdfff)
         sprites.destroyAllSpritesOfKind(SpriteKind.roidemon)
-        info.setLife(10)
+        info.setLife(5)
         niveau_jeux()
     }
 })
@@ -1536,100 +1574,103 @@ browserEvents.MouseRight.onEvent(browserEvents.MouseButtonEvent.Pressed, functio
         }
         pause(2000)
     } else if (classe == 2) {
-        if (direction == "haut") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, -100)
-            projectile.setImage(assets.image`fléche haut`)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
-            pause(1000)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
-        } else if (direction == "bas") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, 100)
-            projectile.setImage(assets.image`fléche haut`)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
-            pause(1000)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
-        } else if (direction == "droite") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 100, 0)
-            projectile.setImage(assets.image`fléche haut`)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
-            pause(1000)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
-        } else if (direction == "gauche") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, -100, 0)
-            projectile.setImage(assets.image`fléche haut`)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
-            pause(1000)
-            projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
+        if (mana >= 2) {
+            mana += -2
+            info.changeScoreBy(-2)
+            if (direction == "haut") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, -100)
+                projectile.setImage(assets.image`fléche haut`)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
+                pause(1000)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
+            } else if (direction == "bas") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, 100)
+                projectile.setImage(assets.image`fléche haut`)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
+                pause(1000)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
+            } else if (direction == "droite") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 100, 0)
+                projectile.setImage(assets.image`fléche haut`)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
+                pause(1000)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
+            } else if (direction == "gauche") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, -100, 0)
+                projectile.setImage(assets.image`fléche haut`)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, true)
+                pause(1000)
+                projectile.setFlag(SpriteFlag.GhostThroughWalls, false)
+            }
         }
-        pause(1000)
     }
 })
 function niveau_jeux () {
@@ -1797,14 +1838,37 @@ function niveau_jeux () {
             ....................
             ....................
             `, SpriteKind.potion)
-        tiles.placeOnTile(potion2, tiles.getTileLocation(25, 25))
+        tiles.placeOnTile(potion2, tiles.getTileLocation(9, 7))
+        coeur = sprites.create(img`
+            ....................
+            ....................
+            ....................
+            ....2222...2222.....
+            ...222222.222222....
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ...2222222222222....
+            ....22222222222.....
+            .....222222222......
+            ......2222222.......
+            .......22222........
+            ........222.........
+            .........2..........
+            .........2..........
+            ....................
+            `, SpriteKind.coeur)
+        tiles.placeOnTile(coeur, tiles.getTileLocation(11, 7))
     } else if (niveau == 4) {
         sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
         checkpoint = 4
-        tiles.placeOnTile(mySprite, tiles.getTileLocation(3, 94))
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(1, 2))
         tiles.setCurrentTilemap(tilemap`niveau0`)
         scene.setBackgroundColor(11)
-        for (let index = 0; index < 40; index++) {
+        for (let index = 0; index < 10; index++) {
             orc_rocailleux = sprites.create(img`
                 .........b2b2b...........
                 ........b22b22b..........
@@ -1828,7 +1892,7 @@ function niveau_jeux () {
                 .....eeeeee.eeeeee.......
                 `, SpriteKind.sarfg)
             orc_rocailleux.follow(mySprite, 80)
-            tiles.placeOnRandomTile(orc_rocailleux, assets.tile`myTile26`)
+            tiles.placeOnRandomTile(orc_rocailleux, assets.tile`myTile35`)
             animation.runImageAnimation(
             orc_rocailleux,
             [img`
@@ -1880,264 +1944,110 @@ function niveau_jeux () {
             true
             )
         }
-        boss_donjon = sprites.create(img`
-            ..........2c22222c2....................
-            .........22ccc2ccc22...................
-            .......2222ccc2ccc222..................
-            .......22222222222222..................
-            .......22222f222ff222..................
-            .......22222fffff2222..................
-            ..........222222222....................
-            ..........222222222....................
-            ............ccccc......................
-            ............ccccc......................
-            ............ccccc......................
-            ............ccccc......................
-            ............ccccc......................
-            ..........ccccccccc...................d
-            ..........ccccccccc..................dd
-            ......7777ccccccc7777................dd
-            ......7777ccccccc7777...............ddd
-            ......7777ccccccc7777..............dddd
-            .....cccc777ccc77cccccc............dddd
-            .....cccc777ccc77cccccc...........dddd.
-            .....cccc777777cccccccc..........dddd..
-            .....ccccccc777cccccccc.........ddddd..
-            .....ccccccc77777cccccc........ddddd...
-            ...ccccccc77cc777ccccccccc.....ddddd...
-            ...ccccccc77cc777ccccccccc....ddddd....
-            ...ccccccc77cc777ccccccccc....dddd.....
-            ...ccccccc77ccccc777cccccc...ddddd.....
-            ...ccccccc77ccccc777cccccc..ddddd......
-            ...cccc77777ccccc7777ccccc..dddd.......
-            ...cccc77777cccccc777ccccc.ddd.........
-            .cccc..777cccccccc777..cccdddd.........
-            .cccc..777ccccccccccc..cccddd..........
-            .cccc..777ccccccccccc..cccddd..........
-            .......cccccccccccccc..ddddd...........
-            .......cccccccccccccc..dddd............
-            .......cccccc..cccccc..fff.............
-            .......cccccc..cccccc..fff.............
-            .......cccccc..cccccc..fff.............
-            .......cccccc..cccccc..fff.............
-            .......cccccc..cccccc..fffd............
-            .......cccccc..ccccccff................
-            .......cccccc..ccccccff................
-            .......cccccc..cccccc..................
-            .......ccceee..eeeccc..................
-            .......eeeeee..eeeeee..................
-            .......eeeeee..eeeeee..................
-            .......eeeeee..eeeeee..................
-            ...eeeeeeeeee..eeeeeeeeeee.............
-            ..eeeeeeeeeee..eeeeeeeeeeeee...........
-            .eeeeeeeeeeee..eeeeeeeeeeeeee..........
-            `, SpriteKind.donjonboss)
-        tiles.placeOnTile(boss_donjon, tiles.getTileLocation(29, 7))
-        if (classe == 1) {
-            vie_boss_donjon = 5
-        } else if (classe == 2) {
-            vie_boss_donjon = 3
-        }
-        vie_gros_orc = statusbars.create(20, 4, StatusBarKind.Health)
-        vie_gros_orc.value = 100
-        vie_gros_orc.attachToSprite(boss_donjon)
     } else if (niveau == 5) {
         sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
-        sprites.destroyAllSpritesOfKind(SpriteKind.donjonboss)
         tiles.setCurrentTilemap(tilemap`niveau9`)
-        tiles.placeOnTile(mySprite, tiles.getTileLocation(22, 99))
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
+        for (let index = 0; index < 30; index++) {
+            orc_rocailleux = sprites.create(img`
+                .........b2b2b...........
+                ........b22b22b..........
+                ........bbbbbbb..........
+                ........bb222bb..........
+                .........bbbbb...........
+                ..........ccc............
+                .........ccccc.........dd
+                ........77ccc77.......ddd
+                .......ccc7c7ccc.....ddd.
+                .......ccc77cccc....ddd..
+                ......ccc7bb7cccc..ddd...
+                ......cc77bb77ccc.ddd....
+                .....cc.7bbbb77.cddd.....
+                .....c..bbbbbbb.ddd......
+                ........bbb.bbb.fd.......
+                ........bbb.bbbf.........
+                ........bbe.ebb..........
+                ........bee.eeb..........
+                ......eeeee.eeeee........
+                .....eeeeee.eeeeee.......
+                `, SpriteKind.sarfg)
+            orc_rocailleux.follow(mySprite, 80)
+            tiles.placeOnRandomTile(orc_rocailleux, sprites.dungeon.darkGroundNorthEast1)
+            animation.runImageAnimation(
+            orc_rocailleux,
+            [img`
+                .........................
+                .........b2b2b...........
+                ........b22b22b..........
+                ........bbbbbbb..........
+                ........bb222bb..........
+                .........bbbbb...........
+                ..........ccc............
+                .........ccccc.........dd
+                ........77ccc77.......ddd
+                .......ccc7c7ccc.....ddd.
+                .......ccc77cccc....ddd..
+                ......ccc7cc7cccc..ddd...
+                ......c.77cc77ccc.ddd....
+                ........7cccc7c.cddd.....
+                ........ccccec7.ddd......
+                ........ccc.eeccfd.......
+                ........ccc.eeefee.......
+                ........cce.eeeeeee......
+                ........cee..............
+                ......eeeee..............
+                .....eeeeee..............
+                `,img`
+                .........................
+                .........b2b2b...........
+                ........b22b22b..........
+                ........bbbbbbb..........
+                ........bb222bb..........
+                .........bbbbb...........
+                ..........ccc............
+                .........ccccc.........dd
+                ........77ccc77.......ddd
+                .......ccc7c7ccc.....ddd.
+                .......ccc77cccc....ddd..
+                ......ccc7cc7cccc..ddd...
+                ......c.77cc77ccc.ddd....
+                ........7cccc7c.cddd.....
+                ........cceccc7.ddd......
+                ........cee.ccc.fd.......
+                ......eeeee.cccf.........
+                .....eeeeee.ecc..........
+                ............eec..........
+                ............eeeee........
+                ............eeeeee.......
+                `],
+            200,
+            true
+            )
+        }
     } else if (niveau == 6) {
         tiles.setCurrentTilemap(tilemap`niveau3`)
-        mySprite3 = sprites.create(assets.image`myImage`, SpriteKind.roidemon)
-        if (classe == 1) {
-            vie_roi_demon = 30
-        } else if (classe == 2) {
-            vie_roi_demon = 25
-        }
-        vie_roi_demon2 = statusbars.create(20, 4, StatusBarKind.Health)
-        vie_roi_demon2.value = 100
-        vie_roi_demon2.attachToSprite(mySprite3)
-        vie_roi_demon2.setColor(2, 1)
-        tiles.placeOnTile(mySprite3, tiles.getTileLocation(48, 50))
-        mySprite3.follow(mySprite, 48)
-        info.changeLifeBy(1)
-        animation.runImageAnimation(
-        mySprite3,
-        [img`
-            ..............ffff...............ffff.......................
-            ...............ffff.............ffff........................
-            ...............fffff...........fffff........................
-            ................ffff222222222222fff.........................
-            .................f222222222222222f..........................
-            ..................222222222222222...........................
-            ..................2f22222222222f2...........................
-            .................222fff2f2f2fff222..........................
-            .................222ff1f222f1ff222..........................
-            ..............22.22ffff22222ffff22.22.......................
-            ..............22222222222222222222222.......................
-            ...............f2222222222222222222f........................
-            ................f222222fffff222222f.........................
-            .................22222f22222f22222..........................
-            ..................222f22fff22f222...........................
-            ...................2222222222222............................
-            ....................22222222222.............................
-            .....................2222222222.............................
-            ....................bf22222222fff...........................
-            ..................bffffffffffffffff.........................
-            ................fbfffffffffffffffffff.......................
-            ...............bffffffffffffffffffffff......................
-            ...............fffffffffffffffffffffff......................
-            ...............fffffffbfffffffffffffff......................
-            ..............bffffffbfffffffffffffffff.....................
-            ..............fffffffbfffffffffffffffff.....................
-            .............bfffffffbffffffffffffffffff....................
-            .............bfffffffbfbffffffffffffffff....................
-            .............bfffffffffbffffffffffffffff....................
-            ............22fffffffffbfffffffffffffff22...................
-            ............222bffffffffffffffffffffff222...................
-            ............222bffffffffffffffffffffff222...................
-            ...........22222fffffffffffffffffffff22222..................
-            ...........22222bffffffffffffffffffff22222..................
-            ..........222222fffffffffffffffffffff222222.................
-            ..........222222.fffffffffffffffffff.2222222................
-            ..........222222.bffffffffffffffffff.2222222................
-            .........2222222.bffffffffffffffffff..222222................
-            .........222222..fffffffffffffffffff..2222222...............
-            .........222222..fffffffffffffffffff..2222222...............
-            ........2222222..fffffffffffffffffff...2222222..............
-            ........2222222..fffffffffffffffffff...2222222..............
-            .......2222222...bffffffffffffffffff...2222222..............
-            .......2222222...bffffffffffffffffff...22222222.............
-            .......2222222...bffffffffffffffffff.fff2222222ffbb.b.......
-            ......22222222...bffffffffffffffffff.fff2222222ff..b.b......
-            ......2222222....ffffffff...ffffffff.ffff22222fffbb.b.b.....
-            ......2222222....ffffffff...ffffffff......222........bbb....
-            .......22222.....fffffff.....fffffff..................b.b...
-            ........222......bffffff.....bffffff................b.b.b.b.
-            .................bffffff.....bffffff.................b.b.b..
-            .................b2222ff.....bb2222f...............b..bbb..b
-            .................2222222.....2222222................bbbbbbb.
-            .................2222222.....2222222...............b..bbb..b
-            .................2222222.....2222222222222222........b.b.b..
-            .................2222222.....222222222222222222.....b..b..b.
-            .................2222222.....2222222222222222222......b.b...
-            .................2222222.....2222222222222222222............
-            .................2222222.....22222222222222222222...........
-            ........2222222222222222.....22222222222222222222...........
-            .......22222222222222222....................................
-            ......222222222222222222....................................
-            ......222222222222222222....................................
-            .....2222222222222222222....................................
-            .....2222222222222222222....................................
-            `,img`
-            ..............ffff...............ffff.......................
-            ...............ffff.............ffff........................
-            ...............fffff...........fffff........................
-            ................ffff222222222222fff.........................
-            .................f222222222222222f..........................
-            ..................222222222222222...........................
-            ..................2f22222222222f2...........................
-            .................222fff2f2f2fff222..........................
-            .................222ff1f222f1ff222..........................
-            ..............22.22ffff22222ffff22.22.......................
-            ..............22222222222222222222222.......................
-            ...............f2222222222222222222f........................
-            ................f222222fffff222222f.........................
-            .................22222f22222f22222..........................
-            ..................222f22fff22f222...........................
-            ...................2222222222222............................
-            ....................22222222222.............................
-            .....................2222222222.............................
-            ....................bf22222222fff...........................
-            ..................bffffffffffffffff.........................
-            ................fbfffffffffffffffffff.......................
-            ...............bffffffffffffffffffffff......................
-            ...............fffffffffffffffffffffff......................
-            ...............fffffffbfffffffffffffff......................
-            ..............bffffffbfffffffffffffffff.....................
-            ..............fffffffbfffffffffffffffff.....................
-            .............bfffffffbffffffffffffffffff....................
-            .............bfffffffbfbffffffffffffffff....................
-            .............bfffffffffbffffffffffffffff....................
-            ............22fffffffffbfffffffffffffff22...................
-            ............222bffffffffffffffffffffff222...................
-            ............222bffffffffffffffffffffff222...................
-            ...........22222fffffffffffffffffffff22222..................
-            ...........22222bffffffffffffffffffff22222..................
-            ..........222222fffffffffffffffffffff222222.................
-            ..........2222222fffffffffffffffffff.222222.................
-            ..........222222.bffffffffffffffffff.222222.................
-            ..........222222.bffffffffffffffffff.2222222................
-            .........2222222.fffffffffffffffffff..222222................
-            .........2222222.fffffffffffffffffff..222222................
-            ........2222222..fffffffffffffffffff..2222222...............
-            ........2222222..fffffffffffffffffff..2222222...............
-            ........2222222..bffffffffffffffffff...2222222..............
-            .......22222222..bffffffffffffffffff...2222222..............
-            .......2222222...bffffffffffffffffff...2222222..............
-            .......2222222...bffffffffffffffffff...22222222.............
-            ........22222....ffffffff...ffffffff.fff2222222ffbb.b.......
-            .........222.....ffffffff...ffffffff.fff2222222ff..b.b......
-            .................fffffff.....fffffff.ffff22222fffbb.b.b.....
-            .................bffffff.....bffffff......222........bbb....
-            .................bffffff.....bffffff..................b.b...
-            .................b2222ff.....bb2222f................b.b.b.b.
-            .................2222222.....2222222.................b.b.b..
-            .................2222222.....2222222...............b..bbb..b
-            ........2222222222222222.....2222222................bbbbbbb.
-            .......22222222222222222.....2222222...............b..bbb..b
-            ......222222222222222222.....2222222.................b.b.b..
-            ......222222222222222222.....2222222................b..b..b.
-            .....2222222222222222222.....2222222..................b.b...
-            .....2222222222222222222.....2222222222222222...............
-            .............................222222222222222222.............
-            .............................2222222222222222222............
-            .............................2222222222222222222............
-            .............................22222222222222222222...........
-            .............................22222222222222222222...........
-            `],
-        300,
-        true
-        )
-        roi_demon = 1
-        game.setDialogFrame(img`
-            f 2 2 2 2 2 f f f 2 2 2 f 2 2 
-            f 2 f f f 2 2 f 2 2 f 2 2 2 2 
-            f f 2 2 f f 2 2 2 f f f 2 f 2 
-            f f f f 2 f f f f f f f f f 2 
-            f f f f f 2 f f f f f f f f 2 
-            f f f f 2 f f f f f f f 2 2 f 
-            f f 2 f f f f f f f 2 2 2 f f 
-            f f 2 f f f f f f f 2 f f f f 
-            2 2 f f f f f f f f 2 f f f f 
-            f 2 f f f f f f f f 2 f f f f 
-            f f 2 f f f f f f f f 2 2 f f 
-            f f f 2 2 2 f f f f f f 2 2 2 
-            f f f 2 f f 2 f f f f 2 2 2 2 
-            f f 2 f f f 2 2 f f 2 2 2 2 f 
-            f 2 f f f f f f 2 2 2 f f f f 
-            `)
-        game.setDialogTextColor(1)
-        game.showLongText("tu vas périr misérable insecte", DialogLayout.Bottom)
-        game.setDialogFrame(img`
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 
-            `)
-        game.setDialogTextColor(15)
-        game.showLongText("c'est toi qui est déja mort", DialogLayout.Bottom)
+        coeur = sprites.create(img`
+            ....................
+            ....................
+            ....................
+            ....2222...2222.....
+            ...222222.222222....
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ...2222222222222....
+            ....22222222222.....
+            .....222222222......
+            ......2222222.......
+            .......22222........
+            ........222.........
+            .........2..........
+            .........2..........
+            ....................
+            `, SpriteKind.coeur2)
     }
     checkpoint = 1
 }
@@ -2152,7 +2062,6 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.semi_boss, function (sprite8
         if (vie_miniboss == 0) {
             sprites.destroy(vie_sup_gob)
             sprites.destroy(miniboss, effects.fire, 300)
-            info.changeScoreBy(2)
             music.play(music.stringPlayable("C5 - - - - - - - ", 164), music.PlaybackMode.UntilDone)
         }
     } else if (classe == 2) {
@@ -2400,88 +2309,91 @@ browserEvents.MouseLeft.onEvent(browserEvents.MouseButtonEvent.Pressed, function
         }
         pause(200)
     } else if (classe == 2) {
-        if (direction == "haut") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, -100)
-            projectile.setImage(assets.image`fléche haut0`)
-        } else if (direction == "bas") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, 100)
-            projectile.setImage(assets.image`bdf bas`)
-        } else if (direction == "droite") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 100, 0)
-            projectile.setImage(assets.image`bdf droite`)
-        } else if (direction == "gauche") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, -100, 0)
-            projectile.setImage(assets.image`bdf gauche`)
+        if (mana >= 1) {
+            mana += -1
+            info.changeScoreBy(-1)
+            if (direction == "haut") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, -100)
+                projectile.setImage(assets.image`fléche haut0`)
+            } else if (direction == "bas") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, 100)
+                projectile.setImage(assets.image`bdf bas`)
+            } else if (direction == "droite") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 100, 0)
+                projectile.setImage(assets.image`bdf droite`)
+            } else if (direction == "gauche") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, -100, 0)
+                projectile.setImage(assets.image`bdf gauche`)
+            }
         }
-        pause(1500)
     }
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.bdfff, function (sprite18, otherSprite17) {
@@ -2585,13 +2497,17 @@ controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
         )
     }
 })
+sprites.onOverlap(SpriteKind.Player, SpriteKind.coeur2, function (sprite, otherSprite) {
+    info.setLife(6)
+    sprites.destroy(otherSprite, effects.hearts, 400)
+})
 sprites.onOverlap(SpriteKind.semi_boss, SpriteKind.garde, function (sprite4, otherSprite2) {
     sprites.destroy(otherSprite2)
 })
 let bdff: Sprite = null
-let esprit_des_marais: Sprite = null
 let vie_miniboss = 0
 let orc_rocailleux: Sprite = null
+let coeur: Sprite = null
 let inventair: TextSprite = null
 let myEnemy: Sprite = null
 let projectile: Sprite = null
@@ -2599,12 +2515,10 @@ let checkpoint = 0
 let ennemy_kill = 0
 let potion2: Sprite = null
 let point_bleu: Sprite = null
-let boss_donjon: Sprite = null
-let vie_gros_orc: StatusBarSprite = null
+let mana = 0
 let vie_boss_donjon = 0
 let levier = 0
 let mySprite3: Sprite = null
-let vie_roi_demon2: StatusBarSprite = null
 let vie_roi_demon = 0
 let vie_démon = 0
 let potion_inv_2 = 0
@@ -2617,7 +2531,6 @@ let mySprite: Sprite = null
 let fléche_de_glagla = 0
 let potion_inventair = 0
 let roi_demon = 0
-roi_demon = 0
 potion_inventair = 0
 fléche_de_glagla = 0
 mySprite = sprites.create(img`
@@ -2743,30 +2656,6 @@ mySprite = sprites.create(img`
     ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
     `, SpriteKind.img)
 niveau = 0
-game.onUpdateInterval(2000, function () {
-    if (niveau == 5) {
-        esprit_des_marais = sprites.create(img`
-            . f f . . . . . . . . 
-            . . f f . . . . . . . 
-            . . f f f . . . . f . 
-            . . f f f . . . f . . 
-            . . f f f f . f f . . 
-            . f f f f f f f f . . 
-            . f f f f f f f f f . 
-            . f f f f f f f f f . 
-            f 1 1 9 f f f 9 1 1 f 
-            f f 1 8 1 f 1 8 1 f f 
-            f f f 8 f f f 8 f f f 
-            f f f f f f f f f f f 
-            f f f 1 f 1 f 1 f f f 
-            . f 1 f 1 f 1 f 1 f . 
-            . . f f f f f f f . . 
-            . . . f f f f f . . . 
-            `, SpriteKind.esprit_marais)
-        tiles.placeOnRandomTile(esprit_des_marais, sprites.castle.tileDarkGrass3)
-        esprit_des_marais.follow(mySprite, 80)
-    }
-})
 game.onUpdateInterval(300, function () {
     if (roi_demon == 1) {
         bdff = sprites.create(img`
@@ -2793,5 +2682,11 @@ game.onUpdateInterval(300, function () {
         20,
         mySprite3
         )
+    }
+})
+game.onUpdateInterval(3000, function () {
+    if (classe == 2) {
+        mana += 1
+        info.changeScoreBy(1)
     }
 })
