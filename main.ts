@@ -992,12 +992,6 @@ scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile27`, function (sprite25
 info.onCountdownEnd(function () {
     util_invoc = 1
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile29`, function (sprite, location) {
-    for (let index = 0; index < 1500; index++) {
-        myEnemy.follow(mySprite, 55)
-        myEnemy.follow(mySprite, 55)
-    }
-})
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (niveau == 0) {
         util_invoc = 0
@@ -1191,11 +1185,8 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite132, 
 scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile10`, function (sprite21, location4) {
     niveau += 1
     info.changeLifeBy(5)
-    tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`myTile29`)
     niveau_jeux()
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile17`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
+    tiles.setTileAt(tiles.getTileLocation(15, 15), sprites.dungeon.floorLight0)
 })
 sprites.onOverlap(SpriteKind.boss, SpriteKind.garde, function (sprite8, otherSprite6) {
     sprites.destroy(otherSprite6)
@@ -2544,12 +2535,12 @@ let esprit_des_marais: Sprite = null
 let vie_miniboss = 0
 let orc_rocailleux: Sprite = null
 let inventair: TextSprite = null
+let myEnemy: Sprite = null
 let projectile: Sprite = null
 let checkpoint = 0
 let ennemy_kill = 0
 let potion2: Sprite = null
 let point_bleu: Sprite = null
-let myEnemy: Sprite = null
 let boss_donjon: Sprite = null
 let vie_gros_orc: StatusBarSprite = null
 let vie_boss_donjon = 0
