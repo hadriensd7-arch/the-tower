@@ -19,6 +19,7 @@ namespace SpriteKind {
     export const garde = SpriteKind.create()
     export const competence_spe = SpriteKind.create()
     export const avertissement = SpriteKind.create()
+    export const potion3 = SpriteKind.create()
 }
 // Ajouter une map avec des ennemi lent qui te suivent et qui sont immortel
 controller.B.onEvent(ControllerButtonEvent.Released, function () {
@@ -123,6 +124,14 @@ controller.B.onEvent(ControllerButtonEvent.Released, function () {
             util_invoc = 0
         }
     }
+})
+sprites.onOverlap(SpriteKind.Player, SpriteKind.potion3, function (sprite22, otherSprite22) {
+    potion_inv_2 += 1
+    otherSprite22.setFlag(SpriteFlag.RelativeToCamera, true)
+    otherSprite22.left = 70
+    otherSprite22.bottom = 120
+    game.showLongText("vous avez trouvé une potion de passe muraille", DialogLayout.Bottom)
+    game.showLongText("appuyez sur a pour l'utiliser", DialogLayout.Bottom)
 })
 sprites.onOverlap(SpriteKind.roidemon, SpriteKind.Player, function (sprite, otherSprite) {
     info.changeLifeBy(-100)
@@ -1057,6 +1066,32 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         pause(10000)
         controller.moveSprite(mySprite, 70, 70)
         sprites.destroy(point_bleu)
+    } else if (potion_inv_2 >= 1) {
+        mySprite.setFlag(SpriteFlag.GhostThroughWalls, true)
+        point_bleu = sprites.create(img`
+            . . . . . . . b b . . . . . . . 
+            . . . . . f f b b f . . . . . . 
+            . . . . f . . b b . f . . . . . 
+            . . . . f . . b b . f . . . . . 
+            . . . . f . . b b . f . . . . . 
+            . . . . f . . b b . f . . . . . 
+            . . . . f . . b b . f . . . . . 
+            . . . . . f f b b f . . . . . . 
+            . . . . . . f b b . . . . . . . 
+            . . . . . f f b b . . . . . . . 
+            . . . . f . f b b . . . . . . . 
+            . . . f . . f b b f . . . . . . 
+            . . f . . . f b b . f . . . . . 
+            . . . . . . f b b . . . . . . . 
+            . . . . . f f b b . . . . . . . 
+            . . . f f . . b b f . . . . . . 
+            `, SpriteKind.avertissement)
+        point_bleu.left = 142
+        point_bleu.bottom = 120
+        sprites.destroy(potion2)
+        potion_inv_2 += -1
+        pause(5000)
+        mySprite.setFlag(SpriteFlag.GhostThroughWalls, false)
     }
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.potion, function (sprite22, otherSprite22) {
@@ -1696,6 +1731,50 @@ function niveau_jeux () {
             myEnemy.follow(mySprite, 55)
         }
         ennemy_kill = 0
+        inventair = textsprite.create("Inventaire:")
+        inventair.setFlag(SpriteFlag.RelativeToCamera, true)
+        inventair.left = 5
+        inventair.bottom = 117
+        inventair.setOutline(1, 15)
+    } else if (niveau == 2) {
+        sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
+        sprites.destroyAllSpritesOfKind(SpriteKind.semi_boss)
+        sprites.destroyAllSpritesOfKind(SpriteKind.boss)
+        checkpoint = 2
+        scene.setBackgroundColor(12)
+        tiles.setCurrentTilemap(tilemap`niveau2`)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
+        potion2 = sprites.create(img`
+            ....................
+            ....................
+            ....................
+            ....................
+            ....................
+            ....................
+            .........bb.........
+            ........eeee........
+            ........eeee........
+            .........99.........
+            .........69.........
+            .........66.........
+            ........6666........
+            .......6bb666.......
+            .......6b6666.......
+            .......666666.......
+            .......666669.......
+            ........6999........
+            ....................
+            ....................
+            `, SpriteKind.potion3)
+        tiles.placeOnTile(potion2, tiles.getTileLocation(9, 22))
+    } else if (niveau == 3) {
+        checkpoint = 3
+        sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
+        sprites.destroyAllSpritesOfKind(SpriteKind.piégge)
+        sprites.destroyAllSpritesOfKind(SpriteKind.coffre)
+        tiles.setCurrentTilemap(tilemap`niveau5`)
+        scene.setBackgroundColor(7)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(2, 13))
         potion2 = sprites.create(img`
             ....................
             ....................
@@ -1719,27 +1798,6 @@ function niveau_jeux () {
             ....................
             `, SpriteKind.potion)
         tiles.placeOnTile(potion2, tiles.getTileLocation(25, 25))
-        inventair = textsprite.create("Inventaire:")
-        inventair.setFlag(SpriteFlag.RelativeToCamera, true)
-        inventair.left = 5
-        inventair.bottom = 117
-        inventair.setOutline(1, 15)
-    } else if (niveau == 2) {
-        sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
-        sprites.destroyAllSpritesOfKind(SpriteKind.semi_boss)
-        sprites.destroyAllSpritesOfKind(SpriteKind.boss)
-        checkpoint = 2
-        scene.setBackgroundColor(12)
-        tiles.setCurrentTilemap(tilemap`niveau2`)
-        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
-    } else if (niveau == 3) {
-        checkpoint = 3
-        sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
-        sprites.destroyAllSpritesOfKind(SpriteKind.piégge)
-        sprites.destroyAllSpritesOfKind(SpriteKind.coffre)
-        tiles.setCurrentTilemap(tilemap`niveau5`)
-        scene.setBackgroundColor(7)
-        tiles.placeOnTile(mySprite, tiles.getTileLocation(2, 13))
     } else if (niveau == 4) {
         sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
         checkpoint = 4
@@ -2549,6 +2607,7 @@ let mySprite3: Sprite = null
 let vie_roi_demon2: StatusBarSprite = null
 let vie_roi_demon = 0
 let vie_démon = 0
+let potion_inv_2 = 0
 let direction = ""
 let garde2: Sprite = null
 let classe = 0
