@@ -23,7 +23,9 @@
         "arcade-mini-menu": "github:riknoll/arcade-mini-menu#v0.1.0",
         "browser-events": "*",
         "storyboard": "*",
-        "corgio": "*"
+        "corgio": "*",
+        "arcade-sprite-data": "github:microsoft/arcade-sprite-data#v0.2.1",
+        "arcade-piano-roll": "github:microsoft/arcade-piano-roll#v0.0.1"
     },
     "files": [
         "main.blocks",

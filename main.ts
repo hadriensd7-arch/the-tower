@@ -22,108 +22,153 @@ namespace SpriteKind {
     export const potion3 = SpriteKind.create()
     export const coeur = SpriteKind.create()
     export const coeur2 = SpriteKind.create()
+    export const pwer_up_1 = SpriteKind.create()
+    export const power_up_2 = SpriteKind.create()
+    export const power_up_3 = SpriteKind.create()
 }
 // Ajouter une map avec des ennemi lent qui te suivent et qui sont immortel
 controller.B.onEvent(ControllerButtonEvent.Released, function () {
-    if (util_invoc == 1) {
-        if (classe == 2) {
-            garde2 = sprites.create(img`
-                . . . . . . f f f f . . . . . . 
-                . . . . f f f 2 2 f f f . . . . 
-                . . . f f f 2 2 2 2 f f f . . . 
-                . . f f f e e e e e e f f f . . 
-                . . f f e 2 2 2 2 2 2 e e f . . 
-                . . f e 2 f f f f f f 2 e f . . 
-                . . f f f f e e e e f f f f . . 
-                . f f e f b f 4 4 f b f e f f . 
-                . f e e 4 1 f d d f 1 4 e e f . 
-                . . f f f f d d d d d e e f . . 
-                . f d d d d f 4 4 4 e e f . . . 
-                . f b b b b f 2 2 2 2 f 4 e . . 
-                . f b b b b f 2 2 2 2 f d 4 . . 
-                . . f c c f 4 5 5 4 4 f 4 4 . . 
-                . . . f f f f f f f f . . . . . 
-                . . . . . f f . . f f . . . . . 
-                `, SpriteKind.garde)
-            animation.runImageAnimation(
-            garde2,
-            [img`
-                ....................
-                ....5555555.........
-                ..55...5...55.......
-                .55....5....55......
-                .5.5...5...5.5......
-                5...5..5..5...5.....
-                5....5.5.5....5.....
-                5.....555.....5.....
-                555555555555555.....
-                5.....555.....5.....
-                5....5.5.5....5.....
-                5...5..5..5...5.....
-                .5.5...5...5.5......
-                .55....5....55......
-                ..55...5...55.......
-                ....5555555.........
-                ....................
-                ....................
-                ....................
-                ....................
-                `,img`
-                ....................
-                .......ffffff.......
-                .....ffff22ffff.....
-                ...ffff222222ffff...
-                ...ffff222222ffff...
-                ..ffffeeeeeeeeffff..
-                ..feee22222222efff..
-                .ffee2ffffffff2eeff.
-                .ffee2ffffffff2eeff.
-                .ffffffeeeeeeffffff.
-                ..feefbff44ffbfeef..
-                ..fee41ffddff14eef..
-                ..fee41ffddff14eef..
-                ..effffffdddd4eff...
-                ..fddddddf2222feef..
-                ..fbbbbbbf2222f44e..
-                ..fbbbbbbf2222f44e..
-                ..fbbbbbbf5444f.....
-                ...ffccffffffff.....
-                .....ff....ffff.....
-                `],
-            500,
-            false
-            )
-            if (direction == "haut") {
+    if (classe == 1) {
+        if (buff >= 2) {
+            if (mana >= 4) {
+                mana += -4
+                info.changeScoreBy(-4)
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, 0)
                 spriteutils.placeAngleFrom(
-                garde2,
+                projectile,
                 180,
-                10,
+                16,
                 mySprite
                 )
-            } else if (direction == "bas") {
-                spriteutils.placeAngleFrom(
-                garde2,
-                90,
-                10,
-                mySprite
-                )
-            } else if (direction == "gauche") {
-                spriteutils.placeAngleFrom(
-                garde2,
-                -270,
-                10,
-                mySprite
-                )
-            } else if (direction == "droite") {
-                spriteutils.placeAngleFrom(
-                garde2,
-                0,
-                10,
-                mySprite
-                )
+                projectile.setImage(img`
+                    .............bbbbbbbbbbbbb..........................................................................
+                    ...........bbdddddddddddddbb........................................................................
+                    .........bbdddddddddddddddddbb......................................................................
+                    .......bbdddddddddddddddddddddbb....................................................................
+                    ......bdddddddddddddddddddddddddb...................................................................
+                    .....bdddddddddddddddddddddddddddb..................................................................
+                    ....bdddddddddddddddddddddddddddddb.................................................................
+                    ...bdddddddddddddddddddddddddddddddb................................................................
+                    ...bdddddddddddddddddddddddddddddddb................................................................
+                    ..bdddddddddddddddddddddddddddddddddb...............................................................
+                    ..bdddddddddddd.........ddddddddddddb...............................................................
+                    .bddddddddddd.............dddddddddddb..............................................................
+                    .bdddddddddd...............ddddddddddb..............................................................
+                    bdddddddddd.................ddddddddddb.............................................................
+                    bdddddddddd.................ddddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bddddddddd...................dddddddddb.............................................................
+                    bdddddddddd.................ddddddddddb.............................................................
+                    bdddddddddd.................ddddddddddb.............................................................
+                    .bdddddddddd...............ddddddddddb..............................................................
+                    .bddddddddddd.............dddddddddddb..............................................................
+                    ..bdddddddddddd.........ddddddddddddb...............................................................
+                    ..bdddddddddddddddddddddddddddddddddb...............................................................
+                    ...bdddddddddddddddddddddddddddddddb................................................................
+                    ...bdddddddddddddddddddddddddddddddb................................................................
+                    ....bdddddddddddddddddddddddddddddb.................................................................
+                    .....bdddddddddddddddddddddddddddb..................................................................
+                    ......bdddddddddddddddddddddddddb...................................................................
+                    .......bbdddddddddddddddddddddbb....................................................................
+                    .........bbdddddddddddddddddbb......................................................................
+                    ...........bbdddddddddddddbb........................................................................
+                    .............bbbbbbbbbbbbb..........................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    ....................................................................................................
+                    `)
+                pause(500)
+                sprites.destroy(projectile)
             }
-            info.startCountdown(10)
-            util_invoc = 0
+        }
+    } else if (classe == 2) {
+        if (buff >= 3) {
+            if (mana >= 7) {
+                mana += -7
+                info.changeScoreBy(-7)
+            }
         }
     }
 })
@@ -157,13 +202,13 @@ sprites.onOverlap(SpriteKind.roidemon, SpriteKind.Player, function (sprite, othe
     game.setDialogTextColor(1)
     game.showLongText("pathétique", DialogLayout.Bottom)
 })
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite42, location22) {
+    info.changeLifeBy(-0.1)
+})
 sprites.onOverlap(SpriteKind.sarfg, SpriteKind.sarfg, function (sprite5, otherSprite3) {
     sprite5.follow(mySprite, 0)
     pause(200)
     sprite5.follow(mySprite, 80)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile19`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(38, 31))
 })
 sprites.onOverlap(SpriteKind.Enemy, SpriteKind.boss, function (sprite162, otherSprite132) {
     sprite162.follow(mySprite, 0)
@@ -188,9 +233,9 @@ sprites.onOverlap(SpriteKind.diable, SpriteKind.Player, function (sprite24, othe
     if (vie_démon == 0) {
         sprites.destroy(sprite24)
         info.changeScoreBy(3)
-        tiles.setTileAt(tiles.getTileLocation(6, 31), sprites.dungeon.darkGroundCenter)
-        tiles.setTileAt(tiles.getTileLocation(7, 31), sprites.dungeon.darkGroundCenter)
-        tiles.setTileAt(tiles.getTileLocation(8, 31), sprites.dungeon.darkGroundCenter)
+        tiles.setTileAt(tiles.getTileLocation(6, 31), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(7, 31), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(8, 31), assets.tile`transparency16`)
         tiles.setWallAt(tiles.getTileLocation(6, 31), false)
         tiles.setWallAt(tiles.getTileLocation(7, 31), false)
         tiles.setWallAt(tiles.getTileLocation(8, 31), false)
@@ -216,13 +261,6 @@ sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Enemy, function (sprite102, other
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.bdfff, function (sprite29, otherSprite24) {
     sprites.destroy(sprite29)
     sprites.destroy(otherSprite24)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile32`, function (sprite, location) {
-    niveau += 1
-    niveau_jeux()
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile6`, function (sprite42, location22) {
-    info.changeLifeBy(-0.1)
 })
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.roidemon, function (sprite12, otherSprite9) {
     let vie_roi_demon2: StatusBarSprite = null
@@ -854,6 +892,22 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.roidemon, function (sprite12
         }
     }
 })
+sprites.onOverlap(SpriteKind.Player, SpriteKind.power_up_2, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    buff = 2
+    if (classe == 1) {
+        game.splash("power up!!!! : ", "B:attaque circulaire(4 énérgie)")
+    } else if (classe == 2) {
+        game.splash("power up!!!! : ", "A:invocation de garde(5 mana)")
+    }
+})
+browserEvents.One.onEvent(browserEvents.KeyEvent.Pressed, function () {
+    if (buff >= 3) {
+        info.setScore(15)
+        mana = 15
+        pause(20000)
+    }
+})
 sprites.onOverlap(SpriteKind.esprit_marais, SpriteKind.Player, function (sprite19, otherSprite18) {
     info.changeLifeBy(-1)
     sprites.destroy(sprite19)
@@ -862,28 +916,11 @@ sprites.onOverlap(SpriteKind.Player, SpriteKind.coeur, function (sprite, otherSp
     info.setLife(4)
     sprites.destroy(otherSprite, effects.hearts, 400)
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`baseTransparency16`, function (sprite3, location2) {
-    if (levier == 1) {
-        game.showLongText("vous entendez un bruit au loin", DialogLayout.Bottom)
-        tiles.setWallAt(tiles.getTileLocation(35, 27), false)
-        tiles.setWallAt(tiles.getTileLocation(35, 28), false)
-        tiles.setTileAt(tiles.getTileLocation(35, 27), sprites.dungeon.darkGroundCenter)
-        tiles.setTileAt(tiles.getTileLocation(35, 28), sprites.dungeon.darkGroundCenter)
-        mySprite.setVelocity(70, 70)
-        pause(100)
-        levier = 0
-    }
-})
 sprites.onOverlap(SpriteKind.boss, SpriteKind.Player, function (sprite52, otherSprite32) {
     info.changeLifeBy(-2)
     scene.cameraShake(20, 1000)
     music.play(music.melodyPlayable(music.knock), music.PlaybackMode.UntilDone)
     sprites.destroy(sprite52)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile0`, function (sprite2, location) {
-    niveau += 1
-    info.changeLifeBy(2)
-    niveau_jeux()
 })
 controller.down.onEvent(ControllerButtonEvent.Pressed, function () {
     if (niveau >= 1) {
@@ -1004,18 +1041,17 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.donjonboss, function (sprite
         }
     }
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile27`, function (sprite25, location5) {
-    let boss_donjon: Sprite = null
-    boss_donjon.follow(mySprite, 90)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile18`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(13, 32))
-})
 info.onCountdownEnd(function () {
-    util_invoc = 1
+    sprites.destroy(garde2)
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite28, location6) {
+    niveau += 1
+    info.changeLifeBy(5)
+    niveau_jeux()
 })
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (niveau == 0) {
+        buff = 0
         mana = 0
         util_invoc = 0
         levier = 1
@@ -1025,8 +1061,12 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         story.showPlayerChoices("être guerrier", "être magicien")
         if (story.checkLastAnswer("être guerrier")) {
             classe = 1
+            game.splash("clic gauche: attaque corps à corps (1 énérgie)")
+            game.splash("clic droit: attaque à distance (2 énérgie)")
         } else if (story.checkLastAnswer("être magicien")) {
             classe = 2
+            game.splash("clic gauche: attaque à distance (1 mana)")
+            game.splash("clic droit: attaque à distance qui traverse les mur (2 mana)")
         }
         mySprite = sprites.create(img`
             . . . . . . . . . . . . . . . . 
@@ -1050,7 +1090,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         scene.setBackgroundColor(7)
         scene.cameraFollowSprite(mySprite)
         controller.moveSprite(mySprite, 70, 70)
-        niveau = 1
+        niveau = 10
         niveau_jeux()
     } else if (potion_inventair >= 1) {
         controller.moveSprite(mySprite, 100, 100)
@@ -1108,7 +1148,299 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         pause(5000)
         sprites.destroy(point_bleu)
         mySprite.setFlag(SpriteFlag.GhostThroughWalls, false)
+    } else {
+        if (classe == 1) {
+            if (buff >= 1) {
+                if (mana >= 3) {
+                    mana += -3
+                    info.changeScoreBy(-3)
+                    if (direction == "haut") {
+                        projectile = sprites.createProjectileFromSprite(img`
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . . . e e e e e e e e d d . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            `, mySprite, 0, -150)
+                        projectile.setImage(img`
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . b b b b b b . . . . . 
+                            . . . . b 2 2 2 2 2 2 b . . . . 
+                            . . . b 2 2 2 2 2 2 2 2 b . . . 
+                            . . b 2 2 2 2 2 2 2 2 2 2 b . . 
+                            . . b 2 2 2 2 2 2 2 2 2 2 b . . 
+                            . . b 2 2 2 2 2 2 2 2 2 2 b . . 
+                            . b 2 2 2 2 2 2 2 2 2 2 2 2 b . 
+                            . b 2 2 2 . . . . . . 2 2 2 b . 
+                            . b 2 2 . . . . . . . . 2 2 b . 
+                            b 2 2 . . . . . . . . . . 2 2 b 
+                            b 2 . . . . . . . . . . . . 2 b 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            `)
+                        spriteutils.placeAngleFrom(
+                        projectile,
+                        60,
+                        5,
+                        mySprite
+                        )
+                    } else if (direction == "bas") {
+                        projectile = sprites.createProjectileFromSprite(img`
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . . . e e e e e e e e d d . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            `, mySprite, 0, 150)
+                        projectile.setImage(img`
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            b 2 . . . . . . . . . . . . 2 b 
+                            b 2 2 . . . . . . . . . . 2 2 b 
+                            . b 2 2 . . . . . . . . 2 2 b . 
+                            . b 2 2 2 . . . . . . 2 2 2 b . 
+                            . b 2 2 2 2 2 2 2 2 2 2 2 2 b . 
+                            . . b 2 2 2 2 2 2 2 2 2 2 b . . 
+                            . . b 2 2 2 2 2 2 2 2 2 2 b . . 
+                            . . b 2 2 2 2 2 2 2 2 2 2 b . . 
+                            . . . b 2 2 2 2 2 2 2 2 b . . . 
+                            . . . . b 2 2 2 2 2 2 b . . . . 
+                            . . . . . b b b b b b . . . . . 
+                            `)
+                        spriteutils.placeAngleFrom(
+                        projectile,
+                        120,
+                        5,
+                        mySprite
+                        )
+                    } else if (direction == "droite") {
+                        projectile = sprites.createProjectileFromSprite(img`
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . . . e e e e e e e e d d . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            `, mySprite, 150, 0)
+                        projectile.setImage(img`
+                            . . . . . b b . . . . . . . . . 
+                            . . . . . 2 2 b b b . . . . . . 
+                            . . . . . . 2 2 2 2 b b b . . . 
+                            . . . . . . . 2 2 2 2 2 2 b . . 
+                            . . . . . . . . 2 2 2 2 2 2 b . 
+                            . . . . . . . . . 2 2 2 2 2 2 b 
+                            . . . . . . . . . 2 2 2 2 2 2 b 
+                            . . . . . . . . . 2 2 2 2 2 2 b 
+                            . . . . . . . . . 2 2 2 2 2 2 b 
+                            . . . . . . . . . 2 2 2 2 2 2 b 
+                            . . . . . . . . . 2 2 2 2 2 2 b 
+                            . . . . . . . . 2 2 2 2 2 2 b . 
+                            . . . . . . . 2 2 2 2 2 2 b . . 
+                            . . . . . . 2 2 2 2 b b b . . . 
+                            . . . . . 2 2 b b b . . . . . . 
+                            . . . . . b b . . . . . . . . . 
+                            `)
+                        spriteutils.placeAngleFrom(
+                        projectile,
+                        90,
+                        5,
+                        mySprite
+                        )
+                    } else if (direction == "gauche") {
+                        projectile = sprites.createProjectileFromSprite(img`
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . . . e e e e e e e e d d . 
+                            . . . . 1 1 . . . . . . . d . . 
+                            . . . 1 1 . . . . . . . d . . . 
+                            . . 1 1 . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            . . . . . . . . . . . . . . . . 
+                            `, mySprite, -150, 0)
+                        projectile.setImage(img`
+                            . . . . . . . . . b b . . . . . 
+                            . . . . . . b b b 2 2 . . . . . 
+                            . . . b b b 2 2 2 2 . . . . . . 
+                            . . b 2 2 2 2 2 2 . . . . . . . 
+                            . b 2 2 2 2 2 2 . . . . . . . . 
+                            b 2 2 2 2 2 2 . . . . . . . . . 
+                            b 2 2 2 2 2 2 . . . . . . . . . 
+                            b 2 2 2 2 2 2 . . . . . . . . . 
+                            b 2 2 2 2 2 2 . . . . . . . . . 
+                            b 2 2 2 2 2 2 . . . . . . . . . 
+                            b 2 2 2 2 2 2 . . . . . . . . . 
+                            . b 2 2 2 2 2 2 . . . . . . . . 
+                            . . b 2 2 2 2 2 2 . . . . . . . 
+                            . . . b b b 2 2 2 2 . . . . . . 
+                            . . . . . . b b b 2 2 . . . . . 
+                            . . . . . . . . . b b . . . . . 
+                            `)
+                        spriteutils.placeAngleFrom(
+                        projectile,
+                        90,
+                        5,
+                        mySprite
+                        )
+                    }
+                    pause(300)
+                }
+            }
+        }
+        if (buff >= 2) {
+            if (classe == 2) {
+                if (mana >= 5) {
+                    mana += -5
+                    info.changeScoreBy(-5)
+                    garde2 = sprites.create(img`
+                        . . . . . . f f f f . . . . . . 
+                        . . . . f f f 2 2 f f f . . . . 
+                        . . . f f f 2 2 2 2 f f f . . . 
+                        . . f f f e e e e e e f f f . . 
+                        . . f f e 2 2 2 2 2 2 e e f . . 
+                        . . f e 2 f f f f f f 2 e f . . 
+                        . . f f f f e e e e f f f f . . 
+                        . f f e f b f 4 4 f b f e f f . 
+                        . f e e 4 1 f d d f 1 4 e e f . 
+                        . . f f f f d d d d d e e f . . 
+                        . f d d d d f 4 4 4 e e f . . . 
+                        . f b b b b f 2 2 2 2 f 4 e . . 
+                        . f b b b b f 2 2 2 2 f d 4 . . 
+                        . . f c c f 4 5 5 4 4 f 4 4 . . 
+                        . . . f f f f f f f f . . . . . 
+                        . . . . . f f . . f f . . . . . 
+                        `, SpriteKind.garde)
+                    animation.runImageAnimation(
+                    garde2,
+                    [img`
+                        ....................
+                        ....5555555.........
+                        ..55...5...55.......
+                        .55....5....55......
+                        .5.5...5...5.5......
+                        5...5..5..5...5.....
+                        5....5.5.5....5.....
+                        5.....555.....5.....
+                        555555555555555.....
+                        5.....555.....5.....
+                        5....5.5.5....5.....
+                        5...5..5..5...5.....
+                        .5.5...5...5.5......
+                        .55....5....55......
+                        ..55...5...55.......
+                        ....5555555.........
+                        ....................
+                        ....................
+                        ....................
+                        ....................
+                        `,img`
+                        ....................
+                        .......ffffff.......
+                        .....ffff22ffff.....
+                        ...ffff222222ffff...
+                        ...ffff222222ffff...
+                        ..ffffeeeeeeeeffff..
+                        ..feee22222222efff..
+                        .ffee2ffffffff2eeff.
+                        .ffee2ffffffff2eeff.
+                        .ffffffeeeeeeffffff.
+                        ..feefbff44ffbfeef..
+                        ..fee41ffddff14eef..
+                        ..fee41ffddff14eef..
+                        ..effffffdddd4eff...
+                        ..fddddddf2222feef..
+                        ..fbbbbbbf2222f44e..
+                        ..fbbbbbbf2222f44e..
+                        ..fbbbbbbf5444f.....
+                        ...ffccffffffff.....
+                        .....ff....ffff.....
+                        `],
+                    500,
+                    false
+                    )
+                    if (direction == "haut") {
+                        spriteutils.placeAngleFrom(
+                        garde2,
+                        180,
+                        10,
+                        mySprite
+                        )
+                    } else if (direction == "bas") {
+                        spriteutils.placeAngleFrom(
+                        garde2,
+                        90,
+                        10,
+                        mySprite
+                        )
+                    } else if (direction == "gauche") {
+                        spriteutils.placeAngleFrom(
+                        garde2,
+                        -270,
+                        10,
+                        mySprite
+                        )
+                    } else if (direction == "droite") {
+                        spriteutils.placeAngleFrom(
+                        garde2,
+                        0,
+                        10,
+                        mySprite
+                        )
+                    }
+                    info.startCountdown(5.58)
+                }
+            }
+        }
     }
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite21, location4) {
+    niveau += 1
+    niveau_jeux()
+    tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`transparency16`)
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.potion, function (sprite22, otherSprite22) {
     potion_inventair += 1
@@ -1223,6 +1555,15 @@ controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
         )
     }
 })
+sprites.onOverlap(SpriteKind.Player, SpriteKind.power_up_3, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    buff = 3
+    if (classe == 1) {
+        game.splash("power up!!!!: ", "1:fougue")
+    } else if (classe == 2) {
+        game.splash("power up!!!! : ", "B:")
+    }
+})
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite132, otherSprite102) {
     sprites.destroy(sprite132)
     info.changeScoreBy(0)
@@ -1230,25 +1571,8 @@ sprites.onOverlap(SpriteKind.Projectile, SpriteKind.Enemy, function (sprite132, 
     sprites.destroy(otherSprite102, effects.fire, 300)
     music.play(music.stringPlayable("C5 - - - - - - - ", 209), music.PlaybackMode.UntilDone)
     if (ennemy_kill >= 5) {
-        tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`myTile10`)
+        tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`transparency16`)
     }
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile10`, function (sprite21, location4) {
-    niveau += 1
-    niveau_jeux()
-    tiles.setTileAt(tiles.getTileLocation(15, 15), sprites.dungeon.floorLight0)
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile21`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(47, 2))
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile16`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(1, 12))
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile20`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(30, 38))
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile17`, function (sprite, location) {
-    tiles.placeOnTile(mySprite, tiles.getTileLocation(45, 46))
 })
 sprites.onOverlap(SpriteKind.boss, SpriteKind.garde, function (sprite8, otherSprite6) {
     sprites.destroy(otherSprite6)
@@ -1259,7 +1583,7 @@ sprites.onOverlap(SpriteKind.Enemy, SpriteKind.Player, function (sprite722, othe
     scene.cameraShake(8, 500)
     ennemy_kill += 1
     if (ennemy_kill >= 5) {
-        tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`myTile10`)
+        tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`transparency16`)
     }
     music.play(music.melodyPlayable(music.knock), music.PlaybackMode.UntilDone)
 })
@@ -1268,14 +1592,11 @@ sprites.onOverlap(SpriteKind.Enemy, SpriteKind.sarfg, function (sprite172, other
     pause(200)
     sprite172.follow(mySprite, 50)
 })
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile28`, function (sprite28, location6) {
-    niveau += 1
-    info.changeLifeBy(5)
-    niveau_jeux()
-})
-scene.onOverlapTile(SpriteKind.Player, assets.tile`myTile15`, function (sprite32, location3) {
-    niveau += 1
-    niveau_jeux()
+sprites.onOverlap(SpriteKind.semi_boss, SpriteKind.Player, function (sprite20, otherSprite19) {
+    sprites.destroy(sprite20)
+    info.changeLifeBy(-10)
+    scene.cameraShake(10, 600)
+    music.play(music.melodyPlayable(music.knock), music.PlaybackMode.UntilDone)
 })
 sprites.onOverlap(SpriteKind.sarfg, SpriteKind.Player, function (sprite5, otherSprite3) {
     sprites.destroy(sprite5)
@@ -1382,197 +1703,164 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
 })
 info.onLifeZero(function () {
     music.play(music.melodyPlayable(music.wawawawaa), music.PlaybackMode.InBackground)
-    if (checkpoint == 1) {
-        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
-        sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
-        sprites.destroyAllSpritesOfKind(SpriteKind.semi_boss)
-        sprites.destroyAllSpritesOfKind(SpriteKind.boss)
-        info.setScore(0)
-        info.setLife(3)
-        niveau_jeux()
-    } else if (checkpoint == 2) {
-        sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
-        sprites.destroyAllSpritesOfKind(SpriteKind.diable)
-        info.setLife(3)
-        niveau_jeux()
-    } else if (checkpoint == 3) {
-        sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
-        info.setLife(3)
-        niveau_jeux()
-    } else if (checkpoint == 4) {
-        sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
-        sprites.destroyAllSpritesOfKind(SpriteKind.donjonboss)
-        info.setLife(4)
-        niveau_jeux()
-    } else if (checkpoint == 5) {
-        sprites.destroyAllSpritesOfKind(SpriteKind.esprit_marais)
-        info.setLife(4)
-        niveau_jeux()
-    } else if (checkpoint == 6) {
-        sprites.destroyAllSpritesOfKind(SpriteKind.bdfff)
-        sprites.destroyAllSpritesOfKind(SpriteKind.roidemon)
-        info.setLife(5)
-        niveau_jeux()
-    }
-})
-sprites.onOverlap(SpriteKind.donjonboss, SpriteKind.Player, function (sprite20, otherSprite19) {
-    sprites.destroy(sprite20)
-    info.changeLifeBy(-5)
-    scene.cameraShake(10, 600)
-    music.play(music.melodyPlayable(music.knock), music.PlaybackMode.UntilDone)
+    game.gameOver(false)
 })
 browserEvents.MouseRight.onEvent(browserEvents.MouseButtonEvent.Pressed, function (x, y) {
     if (classe == 1) {
-        if (direction == "haut") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . . . e e e e e e e e 9 9 . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, -150)
-            projectile.setImage(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . d . . . . . . . 
-                . . . . . . . d d d . . . . . . 
-                . . . . . . d . e . d . . . . . 
-                . . . . . d . . e . . d . . . . 
-                . . . . . . . . e . . . . . . . 
-                . . . . . . . . e . . . . . . . 
-                . . . . . . . . e . . . . . . . 
-                . . . . . . . . e . . . . . . . 
-                . . . . . . . . e . . . . . . . 
-                . . . . . . . 1 e 1 . . . . . . 
-                . . . . . . 1 1 . 1 1 . . . . . 
-                . . . . . 1 1 . . . 1 1 . . . . 
-                . . . . . 1 . . . . . 1 . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `)
-        } else if (direction == "bas") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . . . e e e e e e e e 9 9 . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, 150)
-            projectile.setImage(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . 1 . . . . . 1 . . . . . 
-                . . . . 1 1 . . . 1 1 . . . . . 
-                . . . . . 1 1 . 1 1 . . . . . . 
-                . . . . . . 1 e 1 . . . . . . . 
-                . . . . . . . e . . . . . . . . 
-                . . . . . . . e . . . . . . . . 
-                . . . . . . . e . . . . . . . . 
-                . . . . d . . e . . d . . . . . 
-                . . . . . d . e . d . . . . . . 
-                . . . . . . d d d . . . . . . . 
-                . . . . . . . d . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `)
-        } else if (direction == "droite") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . . . e e e e e e e e 9 9 . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 150, 0)
-            projectile.setImage(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . d . . . . . . 
-                . . . 1 1 . . . . . d . . . . . 
-                . . . . 1 1 . . . . . d . . . . 
-                . . . . . e e e e e e d d . . . 
-                . . . . 1 1 . . . . . d . . . . 
-                . . . 1 1 . . . . . d . . . . . 
-                . . 1 1 . . . . . d . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `)
-        } else if (direction == "gauche") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . . . e e e e e e e e 9 9 . 
-                . . . . 1 1 . . . . . . . 9 . . 
-                . . . 1 1 . . . . . . . 9 . . . 
-                . . 1 1 . . . . . . . 9 . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, -150, 0)
-            projectile.setImage(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . d . . . . . 1 1 . . 
-                . . . . . d . . . . . 1 1 . . . 
-                . . . . d . . . . . 1 1 . . . . 
-                . . . d d e e e e e e . . . . . 
-                . . . . d . . . . . 1 1 . . . . 
-                . . . . . d . . . . . 1 1 . . . 
-                . . . . . . d . . . . . 1 1 . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `)
+        if (mana >= 2) {
+            mana += -2
+            info.changeScoreBy(-2)
+            if (direction == "haut") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . . . e e e e e e e e 9 9 . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, -50)
+                projectile.setImage(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . d . . . . . . . 
+                    . . . . . . . d d d . . . . . . 
+                    . . . . . . d . e . d . . . . . 
+                    . . . . . d . . e . . d . . . . 
+                    . . . . . . . . e . . . . . . . 
+                    . . . . . . . . e . . . . . . . 
+                    . . . . . . . . e . . . . . . . 
+                    . . . . . . . . e . . . . . . . 
+                    . . . . . . . . e . . . . . . . 
+                    . . . . . . . 1 e 1 . . . . . . 
+                    . . . . . . 1 1 . 1 1 . . . . . 
+                    . . . . . 1 1 . . . 1 1 . . . . 
+                    . . . . . 1 . . . . . 1 . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `)
+            } else if (direction == "bas") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . . . e e e e e e e e 9 9 . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, 50)
+                projectile.setImage(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . 1 . . . . . 1 . . . . . 
+                    . . . . 1 1 . . . 1 1 . . . . . 
+                    . . . . . 1 1 . 1 1 . . . . . . 
+                    . . . . . . 1 e 1 . . . . . . . 
+                    . . . . . . . e . . . . . . . . 
+                    . . . . . . . e . . . . . . . . 
+                    . . . . . . . e . . . . . . . . 
+                    . . . . d . . e . . d . . . . . 
+                    . . . . . d . e . d . . . . . . 
+                    . . . . . . d d d . . . . . . . 
+                    . . . . . . . d . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `)
+            } else if (direction == "droite") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . . . e e e e e e e e 9 9 . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 50, 0)
+                projectile.setImage(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . d . . . . . . 
+                    . . . 1 1 . . . . . d . . . . . 
+                    . . . . 1 1 . . . . . d . . . . 
+                    . . . . . e e e e e e d d . . . 
+                    . . . . 1 1 . . . . . d . . . . 
+                    . . . 1 1 . . . . . d . . . . . 
+                    . . 1 1 . . . . . d . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `)
+            } else if (direction == "gauche") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . . . e e e e e e e e 9 9 . 
+                    . . . . 1 1 . . . . . . . 9 . . 
+                    . . . 1 1 . . . . . . . 9 . . . 
+                    . . 1 1 . . . . . . . 9 . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, -50, 0)
+                projectile.setImage(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . d . . . . . 1 1 . . 
+                    . . . . . d . . . . . 1 1 . . . 
+                    . . . . d . . . . . 1 1 . . . . 
+                    . . . d d e e e e e e . . . . . 
+                    . . . . d . . . . . 1 1 . . . . 
+                    . . . . . d . . . . . 1 1 . . . 
+                    . . . . . . d . . . . . 1 1 . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `)
+            }
+            pause(500)
         }
-        pause(2000)
     } else if (classe == 2) {
         if (mana >= 2) {
             mana += -2
@@ -1694,7 +1982,7 @@ function niveau_jeux () {
                 . . . . . . . . . . . . . . . . 
                 . . . . . . . . . . . . . . . . 
                 `, SpriteKind.Enemy)
-            tiles.placeOnRandomTile(myEnemy, sprites.dungeon.darkGroundNorthWest1)
+            tiles.placeOnRandomTile(myEnemy, assets.tile`transparency16`)
             animation.runImageAnimation(
             myEnemy,
             [img`
@@ -1813,7 +2101,7 @@ function niveau_jeux () {
         sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
         sprites.destroyAllSpritesOfKind(SpriteKind.piégge)
         sprites.destroyAllSpritesOfKind(SpriteKind.coffre)
-        tiles.setCurrentTilemap(tilemap`niveau5`)
+        tiles.setCurrentTilemap(tilemap`niveau3`)
         scene.setBackgroundColor(7)
         tiles.placeOnTile(mySprite, tiles.getTileLocation(2, 13))
         potion2 = sprites.create(img`
@@ -1862,11 +2150,30 @@ function niveau_jeux () {
             ....................
             `, SpriteKind.coeur)
         tiles.placeOnTile(coeur, tiles.getTileLocation(11, 7))
+        power_up_1 = sprites.create(img`
+            . . . . . 6 6 6 6 6 6 6 . . . . 
+            . . . 6 6 6 6 6 6 6 6 6 6 6 . . 
+            . . 6 6 6 6 6 6 5 6 6 6 6 6 6 . 
+            . . 6 6 6 6 6 5 6 5 6 6 6 6 6 . 
+            . 6 6 6 6 6 5 6 6 6 5 6 6 6 6 6 
+            . 6 6 6 6 5 6 6 6 6 6 5 6 6 6 6 
+            . 6 6 6 5 6 6 6 6 6 6 6 5 6 6 6 
+            . 6 6 5 6 6 6 6 5 6 6 6 6 5 6 6 
+            . 6 5 6 6 6 6 5 6 5 6 6 6 6 5 6 
+            . 6 6 6 6 6 5 6 6 6 5 6 6 6 6 6 
+            . 6 6 6 6 5 6 6 6 6 6 5 6 6 6 6 
+            . . 6 6 5 6 6 6 6 6 6 6 5 6 6 . 
+            . . 6 6 6 6 6 6 6 6 6 6 6 6 6 . 
+            . . . 6 6 6 6 6 6 6 6 6 6 6 . . 
+            . . . . . 6 6 6 6 6 6 6 . . . . 
+            . . . . . . . . . . . . . . . . 
+            `, SpriteKind.pwer_up_1)
+        tiles.placeOnTile(power_up_1, tiles.getTileLocation(8, 7))
     } else if (niveau == 4) {
         sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
         checkpoint = 4
         tiles.placeOnTile(mySprite, tiles.getTileLocation(1, 2))
-        tiles.setCurrentTilemap(tilemap`niveau0`)
+        tiles.setCurrentTilemap(tilemap`niveau4`)
         scene.setBackgroundColor(11)
         for (let index = 0; index < 10; index++) {
             orc_rocailleux = sprites.create(img`
@@ -1892,7 +2199,7 @@ function niveau_jeux () {
                 .....eeeeee.eeeeee.......
                 `, SpriteKind.sarfg)
             orc_rocailleux.follow(mySprite, 80)
-            tiles.placeOnRandomTile(orc_rocailleux, assets.tile`myTile35`)
+            tiles.placeOnRandomTile(orc_rocailleux, assets.tile`transparency16`)
             animation.runImageAnimation(
             orc_rocailleux,
             [img`
@@ -1946,9 +2253,9 @@ function niveau_jeux () {
         }
     } else if (niveau == 5) {
         sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
-        tiles.setCurrentTilemap(tilemap`niveau9`)
+        tiles.setCurrentTilemap(tilemap`niveau5`)
         tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
-        for (let index = 0; index < 30; index++) {
+        for (let index = 0; index < 50; index++) {
             orc_rocailleux = sprites.create(img`
                 .........b2b2b...........
                 ........b22b22b..........
@@ -1972,7 +2279,7 @@ function niveau_jeux () {
                 .....eeeeee.eeeeee.......
                 `, SpriteKind.sarfg)
             orc_rocailleux.follow(mySprite, 80)
-            tiles.placeOnRandomTile(orc_rocailleux, sprites.dungeon.darkGroundNorthEast1)
+            tiles.placeOnRandomTile(orc_rocailleux, assets.tile`transparency16`)
             animation.runImageAnimation(
             orc_rocailleux,
             [img`
@@ -2025,6 +2332,7 @@ function niveau_jeux () {
             )
         }
     } else if (niveau == 6) {
+        sprites.destroyAllSpritesOfKind(SpriteKind.sarfg)
         tiles.setCurrentTilemap(tilemap`niveau3`)
         coeur = sprites.create(img`
             ....................
@@ -2048,266 +2356,359 @@ function niveau_jeux () {
             .........2..........
             ....................
             `, SpriteKind.coeur2)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
+        power_up_1 = sprites.create(img`
+            . . . . . 6 6 6 6 6 6 6 . . . . 
+            . . . 6 6 6 6 6 6 6 6 6 6 6 . . 
+            . . 6 6 6 6 6 6 5 6 6 6 6 6 6 . 
+            . . 6 6 6 6 6 5 6 5 6 6 6 6 6 . 
+            . 6 6 6 6 6 5 6 6 6 5 6 6 6 6 6 
+            . 6 6 6 6 5 6 6 6 6 6 5 6 6 6 6 
+            . 6 6 6 5 6 6 6 6 6 6 6 5 6 6 6 
+            . 6 6 5 6 6 6 6 5 6 6 6 6 5 6 6 
+            . 6 5 6 6 6 6 5 6 5 6 6 6 6 5 6 
+            . 6 6 6 6 6 5 6 6 6 5 6 6 6 6 6 
+            . 6 6 6 6 5 6 6 6 6 6 5 6 6 6 6 
+            . . 6 6 5 6 6 6 6 6 6 6 5 6 6 . 
+            . . 6 6 6 6 6 6 6 6 6 6 6 6 6 . 
+            . . . 6 6 6 6 6 6 6 6 6 6 6 . . 
+            . . . . . 6 6 6 6 6 6 6 . . . . 
+            . . . . . . . . . . . . . . . . 
+            `, SpriteKind.power_up_2)
+        tiles.placeOnTile(power_up_1, tiles.getTileLocation(6, 6))
+    } else if (niveau == 7) {
+        tiles.setCurrentTilemap(tilemap`niveau6`)
+        sprites.destroyAllSpritesOfKind(SpriteKind.garde)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(1, 12))
+        miniboss = sprites.create(assets.image`myImage2`, SpriteKind.semi_boss)
+        tiles.placeOnTile(miniboss, tiles.getTileLocation(19, 12))
+        if (classe == 1) {
+            vie_miniboss = 10
+        } else if (classe == 2) {
+            vie_miniboss = 25
+        }
+        miniboss.follow(mySprite, 70)
+    } else if (niveau == 8) {
+        tiles.setCurrentTilemap(tilemap`niveau7`)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(5, 2))
+        lava = 0
+    } else if (niveau == 9) {
+        tiles.setCurrentTilemap(tilemap`niveau8`)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
+    } else if (niveau == 10) {
+        tiles.setCurrentTilemap(tilemap`niveau3`)
+        coeur = sprites.create(img`
+            ....................
+            ....................
+            ....................
+            ....2222...2222.....
+            ...222222.222222....
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ..222222222222222...
+            ...2222222222222....
+            ....22222222222.....
+            .....222222222......
+            ......2222222.......
+            .......22222........
+            ........222.........
+            .........2..........
+            .........2..........
+            ....................
+            `, SpriteKind.coeur2)
+        tiles.placeOnTile(mySprite, tiles.getTileLocation(0, 0))
+        power_up_1 = sprites.create(img`
+            . . . . . 6 6 6 6 6 6 6 . . . . 
+            . . . 6 6 6 6 6 6 6 6 6 6 6 . . 
+            . . 6 6 6 6 6 6 5 6 6 6 6 6 6 . 
+            . . 6 6 6 6 6 5 6 5 6 6 6 6 6 . 
+            . 6 6 6 6 6 5 6 6 6 5 6 6 6 6 6 
+            . 6 6 6 6 5 6 6 6 6 6 5 6 6 6 6 
+            . 6 6 6 5 6 6 6 6 6 6 6 5 6 6 6 
+            . 6 6 5 6 6 6 6 5 6 6 6 6 5 6 6 
+            . 6 5 6 6 6 6 5 6 5 6 6 6 6 5 6 
+            . 6 6 6 6 6 5 6 6 6 5 6 6 6 6 6 
+            . 6 6 6 6 5 6 6 6 6 6 5 6 6 6 6 
+            . . 6 6 5 6 6 6 6 6 6 6 5 6 6 . 
+            . . 6 6 6 6 6 6 6 6 6 6 6 6 6 . 
+            . . . 6 6 6 6 6 6 6 6 6 6 6 . . 
+            . . . . . 6 6 6 6 6 6 6 . . . . 
+            . . . . . . . . . . . . . . . . 
+            `, SpriteKind.power_up_3)
+        tiles.placeOnTile(power_up_1, tiles.getTileLocation(6, 6))
     }
-    checkpoint = 1
 }
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite25, location5) {
+    let boss_donjon: Sprite = null
+    boss_donjon.follow(mySprite, 90)
+})
 // trop bien
 sprites.onOverlap(SpriteKind.Projectile, SpriteKind.semi_boss, function (sprite82, otherSprite62) {
-    let miniboss: Sprite = null
-    let vie_sup_gob: StatusBarSprite = null
     if (classe == 1) {
         sprites.destroy(sprite82)
         vie_miniboss += -1
-        vie_sup_gob.value += -33.33333333333333
         if (vie_miniboss == 0) {
-            sprites.destroy(vie_sup_gob)
             sprites.destroy(miniboss, effects.fire, 300)
+            tiles.setTileAt(tiles.getTileLocation(15, 15), assets.tile`transparency16`)
             music.play(music.stringPlayable("C5 - - - - - - - ", 164), music.PlaybackMode.UntilDone)
         }
+        miniboss.follow(mySprite, 0)
+        pause(200)
+        miniboss.follow(mySprite, 70)
     } else if (classe == 2) {
         sprites.destroy(sprite82)
         vie_miniboss += -3
-        vie_sup_gob.value += -50
-        if (vie_miniboss == 0) {
-            sprites.destroy(vie_sup_gob)
+        if (vie_miniboss <= 0) {
             sprites.destroy(miniboss, effects.fire, 300)
-            info.changeScoreBy(2)
+            tiles.setTileAt(tiles.getTileLocation(12, 12), assets.tile`transparency16`)
             music.play(music.stringPlayable("C5 - - - - - - - ", 164), music.PlaybackMode.UntilDone)
         }
+        miniboss.follow(mySprite, 0)
+        pause(200)
+        miniboss.follow(mySprite, 70)
     }
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite32, location3) {
+    niveau += 1
+    niveau_jeux()
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite2, location) {
+    niveau += 1
+    info.changeLifeBy(2)
+    niveau_jeux()
 })
 browserEvents.MouseLeft.onEvent(browserEvents.MouseButtonEvent.Pressed, function (x2, y2) {
     if (classe == 1) {
-        if (direction == "haut") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, -20)
-            projectile.setImage(img`
-                .........bbbbbbbbbbb........
-                ........bdddddddddddb.......
-                ......bbdddddddddddddbb.....
-                .....bdddddddddddddddddb....
-                ....bdddddddddddddddddddb...
-                ....bdddddddddddddddddddb...
-                ...bdddddddddddddddddddddb..
-                ..bdddddd...........ddddddb.
-                ..bdddd...............ddddb.
-                .bddd...................dddb
-                .dd.......................dd
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                `)
-            spriteutils.placeAngleFrom(
-            projectile,
-            60,
-            5,
-            mySprite
-            )
-            pause(500)
-            sprites.destroy(projectile)
-        } else if (direction == "bas") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 0, 20)
-            projectile.setImage(img`
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                ............................
-                dd.......................dd.
-                bddd...................dddb.
-                .bdddd...............ddddb..
-                .bdddddd...........ddddddb..
-                ..bdddddddddddddddddddddb...
-                ...bdddddddddddddddddddb....
-                ...bdddddddddddddddddddb....
-                ....bdddddddddddddddddb.....
-                .....bbdddddddddddddbb......
-                .......bdddddddddddb........
-                ........bbbbbbbbbbb.........
-                `)
-            spriteutils.placeAngleFrom(
-            projectile,
-            120,
-            5,
-            mySprite
-            )
-            pause(500)
-            sprites.destroy(projectile)
-        } else if (direction == "droite") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, 20, 0)
-            projectile.setImage(img`
-                ............................
-                .................db.........
-                .................ddbb.......
-                ..................dddb......
-                ..................ddddbb....
-                ...................dddddb...
-                ...................ddddddb..
-                ....................dddddb..
-                ....................ddddddb.
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                .....................ddddddb
-                ....................ddddddb.
-                ....................dddddb..
-                ...................ddddddb..
-                ...................dddddb...
-                ..................ddddbb....
-                ..................dddb......
-                .................ddbb.......
-                .................db.........
-                `)
-            spriteutils.placeAngleFrom(
-            projectile,
-            90,
-            5,
-            mySprite
-            )
-            pause(500)
-            sprites.destroy(projectile)
-        } else if (direction == "gauche") {
-            projectile = sprites.createProjectileFromSprite(img`
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . . . e e e e e e e e d d . 
-                . . . . 1 1 . . . . . . . d . . 
-                . . . 1 1 . . . . . . . d . . . 
-                . . 1 1 . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                . . . . . . . . . . . . . . . . 
-                `, mySprite, -20, 0)
-            projectile.setImage(img`
-                ..........bd................
-                ........bbdd................
-                .......bddd.................
-                .....bbdddd.................
-                ....bddddd..................
-                ...bdddddd..................
-                ...bddddd...................
-                ..bdddddd...................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                .bdddddd....................
-                ..bdddddd...................
-                ...bddddd...................
-                ...bdddddd..................
-                ....bddddd..................
-                .....bbdddd.................
-                .......bddd.................
-                ........bbdd................
-                ..........bd................
-                ............................
-                `)
-            spriteutils.placeAngleFrom(
-            projectile,
-            90,
-            5,
-            mySprite
-            )
-            pause(500)
+        if (mana >= 1) {
+            mana += -1
+            info.changeScoreBy(-1)
+            if (direction == "haut") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, -20)
+                projectile.setImage(img`
+                    .........bbbbbbbbbbb........
+                    ........bdddddddddddb.......
+                    ......bbdddddddddddddbb.....
+                    .....bdddddddddddddddddb....
+                    ....bdddddddddddddddddddb...
+                    ....bdddddddddddddddddddb...
+                    ...bdddddddddddddddddddddb..
+                    ..bdddddd...........ddddddb.
+                    ..bdddd...............ddddb.
+                    .bddd...................dddb
+                    .dd.......................dd
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    `)
+                spriteutils.placeAngleFrom(
+                projectile,
+                60,
+                5,
+                mySprite
+                )
+            } else if (direction == "bas") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 0, 20)
+                projectile.setImage(img`
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    ............................
+                    dd.......................dd.
+                    bddd...................dddb.
+                    .bdddd...............ddddb..
+                    .bdddddd...........ddddddb..
+                    ..bdddddddddddddddddddddb...
+                    ...bdddddddddddddddddddb....
+                    ...bdddddddddddddddddddb....
+                    ....bdddddddddddddddddb.....
+                    .....bbdddddddddddddbb......
+                    .......bdddddddddddb........
+                    ........bbbbbbbbbbb.........
+                    `)
+                spriteutils.placeAngleFrom(
+                projectile,
+                120,
+                5,
+                mySprite
+                )
+            } else if (direction == "droite") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, 20, 0)
+                projectile.setImage(img`
+                    ............................
+                    .................db.........
+                    .................ddbb.......
+                    ..................dddb......
+                    ..................ddddbb....
+                    ...................dddddb...
+                    ...................ddddddb..
+                    ....................dddddb..
+                    ....................ddddddb.
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    .....................ddddddb
+                    ....................ddddddb.
+                    ....................dddddb..
+                    ...................ddddddb..
+                    ...................dddddb...
+                    ..................ddddbb....
+                    ..................dddb......
+                    .................ddbb.......
+                    .................db.........
+                    `)
+                spriteutils.placeAngleFrom(
+                projectile,
+                90,
+                5,
+                mySprite
+                )
+            } else if (direction == "gauche") {
+                projectile = sprites.createProjectileFromSprite(img`
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . . . e e e e e e e e d d . 
+                    . . . . 1 1 . . . . . . . d . . 
+                    . . . 1 1 . . . . . . . d . . . 
+                    . . 1 1 . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    . . . . . . . . . . . . . . . . 
+                    `, mySprite, -20, 0)
+                projectile.setImage(img`
+                    ..........bd................
+                    ........bbdd................
+                    .......bddd.................
+                    .....bbdddd.................
+                    ....bddddd..................
+                    ...bdddddd..................
+                    ...bddddd...................
+                    ..bdddddd...................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    .bdddddd....................
+                    ..bdddddd...................
+                    ...bddddd...................
+                    ...bdddddd..................
+                    ....bddddd..................
+                    .....bbdddd.................
+                    .......bddd.................
+                    ........bbdd................
+                    ..........bd................
+                    ............................
+                    `)
+                spriteutils.placeAngleFrom(
+                projectile,
+                90,
+                5,
+                mySprite
+                )
+            }
+            pause(300)
             sprites.destroy(projectile)
         }
-        pause(200)
     } else if (classe == 2) {
         if (mana >= 1) {
             mana += -1
@@ -2393,8 +2794,13 @@ browserEvents.MouseLeft.onEvent(browserEvents.MouseButtonEvent.Pressed, function
                     `, mySprite, -100, 0)
                 projectile.setImage(assets.image`bdf gauche`)
             }
+            pause(500)
         }
     }
+})
+scene.onOverlapTile(SpriteKind.Player, assets.tile`transparency16`, function (sprite, location) {
+    niveau += 1
+    niveau_jeux()
 })
 sprites.onOverlap(SpriteKind.Player, SpriteKind.bdfff, function (sprite18, otherSprite17) {
     sprites.destroy(otherSprite17)
@@ -2497,6 +2903,15 @@ controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
         )
     }
 })
+sprites.onOverlap(SpriteKind.Player, SpriteKind.pwer_up_1, function (sprite, otherSprite) {
+    sprites.destroy(otherSprite)
+    buff = 1
+    if (classe == 1) {
+        game.splash("power up!!!! : ", "A= attaque à distance rapide")
+    } else if (classe == 2) {
+        game.splash("power up!!!! : ", "mana recharge plus rapide")
+    }
+})
 sprites.onOverlap(SpriteKind.Player, SpriteKind.coeur2, function (sprite, otherSprite) {
     info.setLife(6)
     sprites.destroy(otherSprite, effects.hearts, 400)
@@ -2505,27 +2920,32 @@ sprites.onOverlap(SpriteKind.semi_boss, SpriteKind.garde, function (sprite4, oth
     sprites.destroy(otherSprite2)
 })
 let bdff: Sprite = null
+let esprit_des_marais: Sprite = null
+let lava = 0
 let vie_miniboss = 0
+let miniboss: Sprite = null
 let orc_rocailleux: Sprite = null
+let power_up_1: Sprite = null
 let coeur: Sprite = null
+let checkpoint = 0
 let inventair: TextSprite = null
 let myEnemy: Sprite = null
-let projectile: Sprite = null
-let checkpoint = 0
 let ennemy_kill = 0
 let potion2: Sprite = null
 let point_bleu: Sprite = null
-let mana = 0
-let vie_boss_donjon = 0
 let levier = 0
+let util_invoc = 0
+let garde2: Sprite = null
+let vie_boss_donjon = 0
+let direction = ""
 let mySprite3: Sprite = null
 let vie_roi_demon = 0
 let vie_démon = 0
 let potion_inv_2 = 0
-let direction = ""
-let garde2: Sprite = null
+let projectile: Sprite = null
+let mana = 0
+let buff = 0
 let classe = 0
-let util_invoc = 0
 let niveau = 0
 let mySprite: Sprite = null
 let fléche_de_glagla = 0
@@ -2656,6 +3076,67 @@ mySprite = sprites.create(img`
     ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
     `, SpriteKind.img)
 niveau = 0
+game.onUpdateInterval(250, function () {
+    if (niveau == 8) {
+        tiles.setTileAt(tiles.getTileLocation(0, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(1, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(2, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(3, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(4, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(5, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(6, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(7, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(8, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(9, lava), assets.tile`transparency16`)
+        tiles.setTileAt(tiles.getTileLocation(10, lava), assets.tile`transparency16`)
+        lava += 1
+    }
+})
+game.onUpdateInterval(1000, function () {
+    if (classe == 1) {
+        if (mana <= 5) {
+            mana += 1
+            info.changeScoreBy(1)
+        }
+    }
+})
+game.onUpdateInterval(1500, function () {
+    if (niveau == 9) {
+        esprit_des_marais = sprites.create(img`
+            . f f . . . . . . . . 
+            . . f f . . . . . . . 
+            . . f f f . . . . 6 . 
+            . . f f f . . . f . . 
+            . . f f f f . f f . . 
+            . f f f f f f f f . . 
+            . f f f f f f f f f . 
+            . f f f f f f f f f . 
+            f 1 1 9 f f f 9 1 1 f 
+            f f 1 8 1 f 1 8 1 f f 
+            f f f 8 f f f 8 f f f 
+            f f f f f f f f f f f 
+            f f f 1 f 1 f 1 f f f 
+            . f 1 f 1 f 1 f 1 f . 
+            . . f f f f f f f . . 
+            . . . f f f f f . . . 
+            `, SpriteKind.esprit_marais)
+        tiles.placeOnRandomTile(esprit_des_marais, assets.tile`transparency16`)
+        esprit_des_marais.follow(mySprite, 60)
+    }
+})
+game.onUpdateInterval(3500, function () {
+    if (classe == 2) {
+        if (mana <= 6) {
+            if (buff >= 1) {
+                mana += 2
+                info.changeScoreBy(2)
+            }
+        }
+    }
+})
+game.onUpdateInterval(100, function () {
+	
+})
 game.onUpdateInterval(300, function () {
     if (roi_demon == 1) {
         bdff = sprites.create(img`
@@ -2686,7 +3167,11 @@ game.onUpdateInterval(300, function () {
 })
 game.onUpdateInterval(3000, function () {
     if (classe == 2) {
-        mana += 1
-        info.changeScoreBy(1)
+        if (mana <= 6) {
+            if (buff == 0) {
+                mana += 1
+                info.changeScoreBy(1)
+            }
+        }
     }
 })
